@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio – Grafische Designerin</title>
+  <style>
+    :root{
+      --bg: #fff8ef;
+      --text: #171717;
+      --muted: #525252;
+      --card: #ffffff;
+      --border: #e5e5e5;
+      --accent1: #f43f5e; /* rose-500 */
+      --accent2: #f59e0b; /* amber-500 */
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg: #0a0a0a;
+        --text: #fafafa;
+        --muted: #d4d4d4;
+        --card: #0f0f10;
+        --border: #27272a;
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";}
+    body{background:var(--bg); color:var(--text); line-height:1.6;}
+    .container{max-width:1080px;margin:0 auto;padding:0 20px;}
+    header{position:sticky;top:0;backdrop-filter:saturate(1.1) blur(8px);border-bottom:1px solid var(--border);z-index:10;background:color-mix(in oklab, var(--bg) 75%, transparent)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.2px}
+    .brand-badge{width:32px;height:32px;border-radius:14px;background:linear-gradient(135deg, var(--accent1), var(--accent2));}
+    .nav a{color:var(--text);text-decoration:none;opacity:.9}
+    .nav a:hover{opacity:.7}
+    .btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:10px 14px;border:1px solid var(--border);background:var(--card);cursor:pointer;text-decoration:none;color:var(--text)}
+    .btn.primary{border-color:transparent;background:linear-gradient(135deg, var(--accent1), var(--accent2)); color:white;}
+    .grid{display:grid;gap:24px}
+    @media (min-width: 1024px){
+      .grid-2{grid-template-columns:1fr 1fr}
+      .grid-3{grid-template-columns:repeat(3,1fr)}
+      .grid-askew{grid-template-columns:2fr 1fr}
+    }
+    .hero{padding:64px 0 36px}
+    h1{font-size:clamp(28px, 4vw, 44px);line-height:1.15;margin:0 0 12px}
+    h2{font-size:clamp(22px, 3vw, 32px);margin:0 0 8px}
+    p.muted{color:var(--muted);margin:8px 0 0}
+    .visual{aspect-ratio:4/3;border-radius:24px;background:linear-gradient(135deg, var(--accent1), var(--accent2)); box-shadow:0 10px 30px rgba(0,0,0,.15)}
+    .section{padding:48px 0;border-top:1px solid var(--border)}
+    .card{border:1px solid var(--border);background:var(--card);border-radius:16px;padding:16px}
+    .work-item{overflow:hidden}
+    .thumb{aspect-ratio:4/3;background:#f1f1f1;border-bottom:1px solid var(--border)}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tag{padding:4px 10px;border-radius:999px;background:#f4f4f5;color:#111;border:1px solid var(--border);font-size:12px}
+    @media (prefers-color-scheme: dark){
+      .tag{background:#18181b;color:#e4e4e7}
+      .thumb{background:#0b0b0b}
+    }
+    input, textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+    label{font-size:14px;color:var(--muted)}
+    .row{display:grid;gap:12px}
+    @media (min-width:640px){.row-2{grid-template-columns:1fr 1fr}}
+    footer{padding:28px 0;border-top:1px solid var(--border);font-size:14px;color:var(--muted)}
+    .pill{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card);}
+    .client-pills{display:flex;flex-wrap:wrap;gap:8px}
+    .result-count{font-size:14px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-badge"></div>
+        <span>Dein Name – Grafikdesign</span>
+      </div>
+      <nav style="display:flex;gap:18px">
+        <a href="#arbeiten">Arbeiten</a>
+        <a href="#leistungen">Leistungen</a>
+        <a href="#about">Über mich</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <div style="display:flex;gap:8px">
+        <a class="btn" href="#" download>Portfolio als PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero grid grid-2">
+      <div>
+        <h1>Zeitloses Design mit Charakter.</h1>
+        <p>Ich bin eine grafische Designerin mit Fokus auf Branding, Editorial und digitale Kampagnen. Mit Typografie, Struktur und Farbe kreiere ich prägnante visuelle Identitäten.</p>
+        <div style="display:flex;gap:10px;margin-top:16px">
+          <a class="btn primary" href="#arbeiten">Meine Arbeiten</a>
+          <a class="btn" href="#kontakt">Projekt anfragen</a>
+        </div>
+        <p class="muted" style="margin-top:16px">📧 hello@example.com &nbsp; · &nbsp; 🔗 LinkedIn · Instagram</p>
+      </div>
+      <div class="visual"></div>
+    </section>
+
+    <section id="leistungen" class="section">
+      <div class="container">
+        <div class="grid grid-askew" style="align-items:end;margin-bottom:16px">
+          <h2>Leistungen</h2>
+          <div class="result-count">Ausgewählte Angebote</div>
+        </div>
+        <div class="grid grid-3">
+          <div class="card">
+            <strong>Branding & Logo</strong>
+            <p class="muted">Markenentwicklung, Guidelines, Farb- &amp; Typokonzept.</p>
+          </div>
+          <div class="card">
+            <strong>Editorial Design</strong>
+            <p class="muted">Magazine, Bücher, Berichte, Layout &amp; Produktion.</p>
+          </div>
+          <div class="card">
+            <strong>Digital & Social</strong>
+            <p class="muted">Kampagnen, Ads, Templates, Content-Systeme.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="arbeiten" class="section">
+      <div class="container">
+        <div class="grid grid-askew" style="align-items:end;margin-bottom:16px">
+          <div>
+            <h2>Ausgewählte Arbeiten</h2>
+            <p class="muted">Eine kleine kuratierte Auswahl.</p>
+          </div>
+          <div class="result-count" id="count"></div>
+        </div>
+
+        <div class="grid grid-3" id="work-grid">
+          <!-- Work items injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container grid grid-2">
+        <div>
+          <h2>Über mich</h2>
+          <p class="muted">Hallo! Ich bin <strong>[Dein Name]</strong>, grafische Designerin mit Liebe zu klaren Konzepten, starken Typografien und detailverliebten Layouts. Ich arbeite mit Marken, Kultur und Agenturen und begleite Projekte von der Idee bis zur Ausführung.</p>
+          <div class="grid grid-3" style="margin-top:16px">
+            <div class="card"><div class="muted">Schwerpunkte</div><div><strong>Branding, Editorial, Digital</strong></div></div>
+            <div class="card"><div class="muted">Tools</div><div><strong>Adobe CC, Figma, Webflow</strong></div></div>
+            <div class="card"><div class="muted">Standort</div><div><strong>[Deine Stadt]</strong></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="visual"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="section">
+      <div class="container">
+        <h2>Kund:innen &amp; Stimmen</h2>
+        <div class="client-pills" style="margin:12px 0 18px">
+          <span class="pill">Studio Nova</span>
+          <span class="pill">Café Mokka</span>
+          <span class="pill">GreenMove</span>
+          <span class="pill">Bloom Tea Co.</span>
+          <span class="pill">Slow Living Mag</span>
+          <span class="pill">Urban Type</span>
+        </div>
+        <div class="grid grid-3">
+          <div class="card"><em>„Die Zusammenarbeit war präzise und inspiriert – unser Rebranding wirkt endlich stimmig.“</em><br><br><span class="muted">Lea König, Bloom Tea Co.</span></div>
+          <div class="card"><em>„Starkes Gespür für Typografie und Systeme. Schnelle, saubere Umsetzung.“</em><br><br><span class="muted">Jonas Weber, Urban Type</span></div>
+          <div class="card"><em>„Konzeptstark und zuverlässig – klare Empfehlung.“</em><br><br><span class="muted">Mara Schütz, GreenMove</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt" class="section">
+      <div class="container grid grid-2">
+        <div class="card">
+          <h3>Kontakt</h3>
+          <div class="row row-2" style="margin-top:8px">
+            <div>
+              <label>Name</label>
+              <input placeholder="Vor- und Nachname" />
+            </div>
+            <div>
+              <label>E-Mail</label>
+              <input placeholder="name@beispiel.de" type="email" />
+            </div>
+            <div style="grid-column:1/-1">
+              <label>Nachricht</label>
+              <textarea rows="5" placeholder="Worum geht's?"></textarea>
+            </div>
+            <div style="grid-column:1/-1">
+              <button class="btn primary" style="width:100%">Nachricht senden</button>
+            </div>
+          </div>
+        </div>
+        <div class="row" style="gap:12px">
+          <div class="card">
+            <strong>Kontakt</strong><br>
+            <span class="muted">hello@example.com · linkedin.com/in/deinprofil · @dein.studio</span>
+          </div>
+          <div class="card">
+            <strong>Verfügbarkeit</strong><br>
+            <span class="muted">Aktuell freie Kapazitäten ab <span id="year"></span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>© <span id="y2"></span> Dein Name. Alle Rechte vorbehalten.</div>
+      <div><a href="#top">Nach oben</a> · <a href="#">Impressum</a> · <a href="#">Datenschutz</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const projects = [
+      { title: "Brand Identity – Café Mokka", year: 2025, tags:["Branding","Logo","Packaging"],
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop stop-color='%23f43f5e'%3E%3C/stop%3E%3Cstop offset='1' stop-color='%23f59e0b'%3E%3C/stop%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='800' fill='url(%23g)'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='48' fill='white' font-family='sans-serif'%3EBrand Identity – Café Mokka%3C/text%3E%3C/svg%3E"
+      },
+      { title: "Poster-Serie – Urban Type", year: 2024, tags:["Editorial","Typografie"],
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop stop-color='%23ef4444'%3E%3C/stop%3E%3Cstop offset='1' stop-color='%23f59e0b'%3E%3C/stop%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='800' fill='url(%23g)'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='48' fill='white' font-family='sans-serif'%3EPoster-Serie – Urban Type%3C/text%3E%3C/svg%3E"
+      },
+      { title: "Social Campaign – GreenMove", year: 2025, tags:["Social Media","Art Direction"],
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop stop-color='%23fb7185'%3E%3C/stop%3E%3Cstop offset='1' stop-color='%23f59e0b'%3E%3C/stop%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='800' fill='url(%23g)'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='48' fill='white' font-family='sans-serif'%3ESocial Campaign – GreenMove%3C/text%3E%3C/svg%3E"
+      },
+      { title: "Editorial Design – Slow Living Mag", year: 2023, tags:["Editorial","Layout"],
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop stop-color='%23e11d48'%3E%3C/stop%3E%3Cstop offset='1' stop-color='%23f97316'%3E%3C/stop%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='800' fill='url(%23g)'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='48' fill='white' font-family='sans-serif'%3EEditorial Design – Slow Living Mag%3C/text%3E%3C/svg%3E"
+      },
+      { title: "Packaging – Bloom Tea Co.", year: 2024, tags:["Packaging","Illustration"],
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop stop-color='%23f43f5e'%3E%3C/stop%3E%3Cstop offset='1' stop-color='%23f59e0b'%3E%3C/stop%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='800' fill='url(%23g)'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='48' fill='white' font-family='sans-serif'%3EPackaging – Bloom Tea Co.%3C/text%3E%3C/svg%3E"
+      }
+    ];
+
+    const grid = document.getElementById('work-grid');
+    const count = document.getElementById('count');
+    projects.forEach(p => {
+      const a = document.createElement('a');
+      a.className = 'card work-item';
+      a.href = '#';
+      a.innerHTML = \`
+        <div class="thumb"><img alt="\${p.title}" src="\${p.image}"></div>
+        <div style="padding:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <strong>\${p.title}</strong>
+            <span class="muted" style="font-size:12px">\${p.year}</span>
+          </div>
+          <div class="tags">\${p.tags.map(t=>'<span class="tag">'+t+'</span>').join('')}</div>
+        </div>\`;
+      grid.appendChild(a);
+    });
+    count.textContent = projects.length + ' Projekt(e)';
+    const y = new Date().getFullYear();
+    document.getElementById('year').textContent = y;
+    document.getElementById('y2').textContent = y;
+  </script>
+</body>
+</html>
